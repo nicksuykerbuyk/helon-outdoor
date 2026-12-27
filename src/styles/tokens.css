@@ -9,25 +9,32 @@
 
 :root {
   /* Kleuren */
-  --color-primary: #1f3a5f;
+  --color-primary: #19203c;
   --color-primary-contrast: #ffffff;
-  --color-accent: #e07a3f;
-  --color-accent-contrast: #ffffff;
-  --color-text: #1b1b1b;
-  --color-text-muted: #5c5c5c;
+  --color-accent: #f5bc41;
+  --color-accent-contrast: #19203c;
+  --color-text: #19203c;
+  --color-text-muted: #4d556f;
   --color-bg: #ffffff;
-  --color-bg-alt: #f4f2ee;
-  --color-border: #e2ded6;
+  --color-bg-alt: #edf1f6;
+  --color-border: #d5dce6;
+  --color-border-strong: #7d879d;
+  --color-focus: #134063;
+  /* Tweede blauw uit het logovoorstel, en de lucht in de raamdemo */
+  --color-secondary: #134063;
+  --color-sky: #a9d3ea;
+  --color-sky-light: #e4f2f8;
+  --color-green: #5d8a5a;
+  --color-green-dark: #3f6b4a;
   --color-success: #2e7d4f;
   --color-error: #b3261e;
 
   /* Lettertypes */
   --font-body: var(--font-brand-body);
-  /* Apart koplettertype? Voeg een tweede font toe met cssVariable '--font-brand-heading' en gebruik die hier. */
-  --font-heading: var(--font-body);
-  --font-weight-heading: 700;
+  --font-heading: var(--font-brand-heading);
+  --font-weight-heading: 800;
   --line-height-body: 1.6;
-  --line-height-heading: 1.15;
+  --line-height-heading: 1.08;
 
   /* Typografische schaal (vloeiend tussen mobiel en desktop) */
   --text-s: clamp(0.875rem, 0.85rem + 0.1vw, 0.938rem);
@@ -35,7 +42,7 @@
   --text-l: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
   --text-xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
   --text-xxl: clamp(2rem, 1.6rem + 1.8vw, 3rem);
-  --text-hero: clamp(2.5rem, 1.8rem + 3.2vw, 4.25rem);
+  --text-hero: clamp(2.6rem, 1.9rem + 3.3vw, 4.6rem);
 
   /* Spacing (vloeiend) */
   --space-xs: clamp(0.5rem, 0.45rem + 0.2vw, 0.625rem);
@@ -46,10 +53,12 @@
   --space-section: clamp(4rem, 3rem + 4vw, 7.5rem);
 
   /* Vorm */
-  --radius-s: 4px;
-  --radius-m: 8px;
-  --radius-l: 16px;
-  --radius-button: var(--radius-m);
+  /* Zoals in de letters van het logo: strakke hoeken, telkens één hoek afgerond */
+  --radius-corner: 0 clamp(2.5rem, 1.8rem + 3vw, 5rem) 0 0;
+  --radius-s: 2px;
+  --radius-m: 2px;
+  --radius-l: 4px;
+  --radius-button: 0 0.85em 0 0;
   --shadow-s: 0 1px 3px rgb(0 0 0 / 0.08);
   --shadow-m: 0 8px 24px rgb(0 0 0 / 0.08);
 
@@ -57,5 +66,5 @@
   --container-width: 1200px;
   --container-narrow: 760px;
   --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --header-height: 76px;
+  --header-height: 84px;
 }

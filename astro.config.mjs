@@ -36,18 +36,24 @@ export default defineConfig({
    */
   fonts: [
     {
-      // Standaard: Inter (variabel), lokaal uit het npm-pakket @fontsource-variable/inter.
       provider: fontProviders.local(),
-      name: 'Inter',
+      name: 'Red Hat Text',
       cssVariable: '--font-brand-body',
       fallbacks: ['system-ui', 'sans-serif'],
       options: {
         variants: [
-          {
-            weight: '100 900',
-            style: 'normal',
-            src: ['./node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'],
-          },
+          { weight: '300 700', style: 'normal', src: ['./node_modules/@fontsource-variable/red-hat-text/files/red-hat-text-latin-wght-normal.woff2'] },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Red Hat Display',
+      cssVariable: '--font-brand-heading',
+      fallbacks: ['system-ui', 'sans-serif'],
+      options: {
+        variants: [
+          { weight: '300 900', style: 'normal', src: ['./node_modules/@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2'] },
         ],
       },
     },

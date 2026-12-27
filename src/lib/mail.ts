@@ -35,7 +35,7 @@ export async function sendMail(mail: Mail, secrets: MailSecrets): Promise<void> 
       },
       {
         from: form.from,
-        to: { email: form.to, name: site.name },
+        to: form.to.map((email) => ({ email, name: site.name })),
         reply: mail.replyTo,
         subject: mail.subject,
         html: mail.html,
@@ -51,7 +51,7 @@ export async function sendMail(mail: Mail, secrets: MailSecrets): Promise<void> 
     headers: { 'api-key': secrets.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
     body: JSON.stringify({
       sender: form.from,
-      to: [{ email: form.to, name: site.name }],
+      to: form.to.map((email) => ({ email, name: site.name })),
       replyTo: mail.replyTo,
       subject: mail.subject,
       htmlContent: mail.html,

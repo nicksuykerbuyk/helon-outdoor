@@ -39,7 +39,7 @@ h2 { font-size: var(--text-xl); }
 h3 { font-size: var(--text-l); }
 p { text-wrap: pretty; }
 a { color: var(--color-primary); text-underline-offset: 0.15em; }
-a:hover { color: var(--color-accent); }
+a:hover { text-decoration-color: var(--color-accent); text-decoration-thickness: 0.15em; }
 
 /* Lopende tekst uit markdown of een CMS */
 .prose > * + * { margin-top: 1em; }
@@ -73,7 +73,8 @@ a:hover { color: var(--color-accent); }
 .btn--outline:hover { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-contrast); }
 
 /* Toegankelijkheid */
-:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--color-accent); }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;

@@ -1,5 +1,6 @@
 ---
 import { site } from '../site.config';
+import Logo from './Logo.astro';
 
 const current = Astro.url.pathname;
 ---
@@ -7,8 +8,7 @@ const current = Astro.url.pathname;
 <header class="site-header">
   <div class="container site-header__inner">
     <a href="/" class="site-header__logo" aria-label={`${site.name} – naar de homepage`}>
-      <!-- Vervang door het logo van de klant: <img src="/logo.svg" alt="" width="160" height="40" /> -->
-      <span>{site.name}</span>
+      <Logo />
     </a>
 
     <button class="site-header__toggle" aria-expanded="false" aria-controls="site-nav">
@@ -59,7 +59,7 @@ const current = Astro.url.pathname;
   .site-nav { display: flex; align-items: center; gap: var(--space-m); }
   .site-nav ul { display: flex; gap: var(--space-m); list-style: none; padding: 0; }
   .site-nav ul a { color: var(--color-text); text-decoration: none; font-weight: 500; }
-  .site-nav ul a:hover, .site-nav ul a[aria-current='page'] { color: var(--color-accent); }
+  .site-nav ul a:hover, .site-nav ul a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 0.2em; text-underline-offset: 0.4em; }
 
   .site-header__toggle { display: none; background: none; border: 0; padding: 0.75rem; cursor: pointer; }
   .site-header__burger, .site-header__burger::before, .site-header__burger::after {

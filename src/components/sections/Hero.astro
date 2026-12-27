@@ -1,0 +1,66 @@
+---
+import RaamDemo from './RaamDemo.astro';
+import { site } from '../../site.config';
+---
+
+<section class="hero on-dark" data-hero data-product="rolluiken">
+  <div class="hero__beam" aria-hidden="true"></div>
+  <div class="container hero__grid">
+    <div class="hero__text stack">
+      <h1>Hou de zon buiten. En de vliegen ook.</h1>
+      <p class="hero__intro">Rolluiken, zonwering en vliegenramen van {site.name}, de nieuwe afdeling van Helon.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/#aanvraag">Doe je aanvraag</a>
+        <a class="btn btn--outline" href="/#aanbod">Bekijk het aanbod</a>
+      </div>
+    </div>
+    <RaamDemo />
+  </div>
+</section>
+
+<style is:global>
+  @property --close { syntax: '<number>'; inherits: true; initial-value: 0.35; }
+</style>
+
+<style>
+  .hero {
+    --close: 0.35;
+    /* Hoeveel zon het product tegenhoudt als het helemaal dicht is */
+    --block: 1;
+    --light: calc(1 - var(--close) * var(--block));
+    position: relative; overflow: hidden; isolation: isolate;
+    background: var(--color-primary); color: var(--color-primary-contrast);
+    padding-block: var(--space-xl) var(--space-section);
+    transition: --close 1.1s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .hero.is-dragging { transition: none; }
+  .hero[data-product='zonwering'] { --block: 0.75; }
+  .hero[data-product='vliegenramen'] { --block: 0.08; }
+  @media (prefers-reduced-motion: reduce) { .hero { transition: none; } }
+
+  /* Het zonlicht dat door het raam naar binnen valt */
+  .hero__beam {
+    position: absolute; inset: 0; z-index: -1; opacity: var(--light);
+    background: linear-gradient(to bottom left, color-mix(in srgb, var(--color-accent) 48%, transparent) 20%, transparent 88%);
+    clip-path: polygon(56% 20%, 74% 20%, 42% 100%, 4% 100%);
+  }
+  .hero__beam::after {
+    content: ''; position: absolute; inset: 0;
+    background: var(--color-primary);
+    clip-path: polygon(64.5% 20%, 66% 20%, 25% 100%, 22% 100%);
+  }
+
+  .hero__grid { display: grid; gap: var(--space-xl); align-items: center; }
+  .hero h1 { font-size: var(--text-hero); max-width: 11ch; }
+  .hero__intro { font-size: var(--text-l); line-height: 1.45; max-width: 30ch; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-s); }
+  .hero .btn--outline:hover { background: var(--color-bg); border-color: var(--color-bg); color: var(--color-primary); }
+
+  @media (min-width: 961px) {
+    .hero__grid { grid-template-columns: 1fr 1.1fr; }
+  }
+  @media (max-width: 960px) {
+    .hero__beam { clip-path: polygon(40% 45%, 100% 45%, 70% 100%, 0 100%); }
+    .hero__beam::after { clip-path: polygon(68% 45%, 72% 45%, 38% 100%, 33% 100%); }
+  }
+</style>

@@ -1,20 +1,164 @@
 ---
 /**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
+ * Onepage Helon Outdoor.
+ * Teksten met de klasse "todo" en alle PhotoPlaceholders zijn tijdelijk: nog aan te leveren door Helon.
+ * Bij de livegang: "noindex" hieronder weghalen (zie README).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import Hero from '../components/sections/Hero.astro';
+import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../site.config';
+
+const aanbod = [
+  {
+    id: 'rolluiken', title: 'Rolluiken', pattern: 'lamellen', photo: 'rolluiken aan een woning', cta: 'Rolluiken aanvragen',
+    text: 'Een rolluik sluit je raam aan de buitenkant af. Het houdt zon en inkijk tegen en maakt de kamer donker wanneer jij dat wil.',
+  },
+  {
+    id: 'zonwering', title: 'Zonwering', pattern: 'doek', photo: 'screens aan een raam', cta: 'Zonwering aanvragen',
+    text: 'Een screen is een doek dat voor je raam naar beneden komt. Het tempert de zon voor ze op het glas valt, terwijl je naar buiten blijft kijken.',
+  },
+  {
+    id: 'vliegenramen', title: 'Vliegenramen', pattern: 'gaas', photo: 'vliegenraam van dichtbij', cta: 'Vliegenramen aanvragen',
+    text: 'Zet je raam open voor frisse lucht en hou de insecten buiten met fijn gaas in een kader. In Nederland ken je ze als horren.',
+  },
+] as const;
+
+const realisaties = [
+  { label: 'rolluiken, met gemeente', pattern: 'lamellen' },
+  { label: 'screens, met gemeente', pattern: 'doek' },
+  { label: 'vliegenraam, met gemeente', pattern: 'gaas' },
+  { label: 'woning in het zonlicht, met gemeente', pattern: 'licht' },
+] as const;
 ---
 
-<BaseLayout noindex>
-  <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+<BaseLayout noindex title="Rolluiken, zonwering en vliegenramen">
+  <Hero />
+
+  <section class="section" id="aanbod">
+    <div class="container stack" style="--stack-space: var(--space-l)">
+      <h2>Wat komt er voor jouw raam?</h2>
+      <div class="aanbod">
+        {aanbod.map((item) => (
+          <article>
+            <PhotoPlaceholder label={item.photo} pattern={item.pattern} class="aanbod__photo" />
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <a href="/#aanvraag" data-product-link={item.id}>{item.cta}</a>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
-  <ContactBlock />
+  <section class="section section--alt" id="werkwijze">
+    <div class="container werkwijze">
+      <h2>Zo verloopt je aanvraag</h2>
+      <ol>
+        <li>
+          <h3>Je vult het formulier in</h3>
+          <p>Duid aan wat je zoekt en vertel kort om welke ramen het gaat.</p>
+        </li>
+        <li>
+          <h3>We nemen contact op</h3>
+          <p>Je aanvraag komt rechtstreeks bij Helon Outdoor terecht. We bekijken ze en laten je iets weten.</p>
+        </li>
+        <li>
+          <h3>Van afspraak tot plaatsing</h3>
+          <p class="todo">Hier komt hoe Helon Outdoor verder werkt, bijvoorbeeld opmeten, offerte en plaatsing.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="realisaties">
+    <div class="container stack" style="--stack-space: var(--space-l)">
+      <h2>Realisaties</h2>
+      <div class="realisaties">
+        {realisaties.map((r) => <PhotoPlaceholder label={r.label} pattern={r.pattern} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="over">
+    <div class="container over">
+      <PhotoPlaceholder label="Sam en Gert-Jan van Helon" class="over__photo" />
+      <div class="stack">
+        <h2>Helon voor je ramen, Helon Outdoor voor wat ervoor komt</h2>
+        <p>
+          Bij Helon kan je terecht voor ramen, deuren en schuiframen. Met Helon Outdoor komt daar in 2027 een afdeling
+          bij voor rolluiken, zonwering en vliegenramen.
+        </p>
+        <p>Achter Helon staan Sam Van Loon en Gert-Jan Van Hees.</p>
+        <p class="todo">Hier komt een korte voorstelling: ervaring, werkgebied en waarom klanten voor Helon kiezen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="aanvraag">
+    <div class="container aanvraag">
+      <div class="stack">
+        <h2>Doe je aanvraag</h2>
+        <p>Vertel ons wat je zoekt. Weet je de afmetingen of het aantal ramen al? Zet ze er gerust bij.</p>
+        <p>Liever mailen? <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+        {site.contact.phone && <p>Bellen kan op <a href={`tel:${site.contact.phone.replace(/[^+\d]/g, '')}`}>{site.contact.phone}</a></p>}
+      </div>
+      <ContactForm />
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  // "Rolluiken aanvragen" enz. duidt dat product meteen aan in het formulier
+  document.querySelectorAll<HTMLAnchorElement>('[data-product-link]').forEach((link) =>
+    link.addEventListener('click', () => {
+      const box = document.querySelector<HTMLInputElement>(`.contact-form input[name="product"][value="${link.dataset.productLink}"]`);
+      if (box) box.checked = true;
+    }),
+  );
+</script>
+
+<style>
+  h2 { font-size: var(--text-xxl); max-width: 20ch; }
+  .todo { padding-left: var(--space-s); border-left: 0.3rem solid var(--color-accent); color: var(--color-text-muted); }
+  .todo::before { content: 'Tekst volgt. '; font-weight: 700; color: var(--color-text); }
+
+  .aanbod { display: grid; gap: var(--space-l) var(--space-m); }
+  .aanbod article { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-s); }
+  .aanbod h3 { font-size: var(--text-xl); margin-top: var(--space-xs); }
+  .aanbod a { font-weight: 700; text-decoration-color: var(--color-accent); text-decoration-thickness: 0.2em; text-underline-offset: 0.35em; padding-block: 0.35em; margin-top: auto; }
+  .aanbod a:hover { text-decoration-thickness: 0.35em; }
+  .aanbod :global(.aanbod__photo) { width: 100%; aspect-ratio: 4 / 3; }
+
+  .werkwijze { display: grid; gap: var(--space-l); }
+  .werkwijze ol { list-style: none; padding: 0; counter-reset: stap; display: grid; }
+  .werkwijze li {
+    counter-increment: stap;
+    display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--space-xs) var(--space-s);
+    padding-block: var(--space-m); border-top: 1px solid var(--color-border-strong);
+  }
+  .werkwijze li::before {
+    content: counter(stap); grid-row: span 2;
+    font-family: var(--font-heading); font-weight: 800; font-size: var(--text-xxl); line-height: 0.9;
+  }
+
+  .realisaties { display: grid; gap: var(--space-s); }
+
+  .over, .aanvraag { display: grid; gap: var(--space-xl); }
+  .over :global(.over__photo) { min-height: 22rem; }
+
+  @media (min-width: 700px) {
+    .realisaties { grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(16rem, 28vw, 23rem); }
+    .realisaties > :global(:nth-child(1)), .realisaties > :global(:nth-child(4)) { grid-column: span 4; }
+    .realisaties > :global(:nth-child(2)), .realisaties > :global(:nth-child(3)) { grid-column: span 2; }
+  }
+  @media (min-width: 861px) {
+    .aanbod { grid-template-columns: repeat(3, 1fr); }
+    .aanbod :global(.aanbod__photo) { aspect-ratio: 1; }
+    .werkwijze { grid-template-columns: 1fr 1.4fr; }
+    .over { grid-template-columns: 1fr 1.1fr; align-items: center; }
+    .over :global(.over__photo) { min-height: 30rem; }
+    .aanvraag { grid-template-columns: 1fr 1.4fr; align-items: start; }
+  }
+</style>

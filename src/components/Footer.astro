@@ -1,5 +1,6 @@
 ---
 import { site } from '../site.config';
+import Logo from './Logo.astro';
 
 const { contact, socials } = site;
 const year = new Date().getFullYear();
@@ -7,10 +8,12 @@ const socialLinks = Object.entries(socials).filter(([, url]) => url);
 const labels: Record<string, string> = { facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn' };
 ---
 
-<footer class="site-footer">
+<footer class="site-footer on-dark">
   <div class="container site-footer__grid">
     <div class="stack" style="--stack-space: var(--space-xs)">
-      <p class="site-footer__name">{site.name}</p>
+      <Logo />
+      <p class="sr-only">{site.name}</p>
+      <p>{site.products.map((p) => p.label).join(', ')}</p>
       {contact.address.street && (
         <p>
           {contact.address.street}<br />
@@ -47,7 +50,6 @@ const labels: Record<string, string> = { facebook: 'Facebook', instagram: 'Insta
   .site-footer { background: var(--color-primary); color: var(--color-primary-contrast); padding-top: var(--space-xl); font-size: var(--text-s); }
   .site-footer a, .site-footer button { color: inherit; }
   .site-footer__grid { display: grid; gap: var(--space-l); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .site-footer__name { font-weight: 700; font-size: var(--text-m); }
   .site-footer__socials { display: flex; gap: var(--space-s); list-style: none; padding: 0; }
   .site-footer__bottom {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-s);

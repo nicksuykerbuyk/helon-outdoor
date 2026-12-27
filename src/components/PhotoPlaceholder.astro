@@ -1,0 +1,54 @@
+---
+/**
+ * Tijdelijke plek voor een foto, met een patroon dat bij het product past.
+ * Is de foto er? Zet ze in src/assets/ en vervang dit door
+ * <Picture src={foto} formats={['avif', 'webp']} alt="..." />.
+ */
+interface Props {
+  label: string;
+  pattern?: 'lamellen' | 'doek' | 'gaas' | 'licht';
+  class?: string;
+}
+const { label, pattern = 'licht', class: className } = Astro.props;
+---
+
+<div class:list={['photo', `photo--${pattern}`, className]} role="img" aria-label={`Foto volgt: ${label}`}>
+  <span aria-hidden="true"><b>Foto volgt</b> {label}</span>
+</div>
+
+<style>
+  .photo {
+    position: relative; overflow: hidden; display: flex; align-items: flex-end;
+    min-height: 12rem; border-radius: var(--radius-corner);
+    background-color: var(--color-secondary);
+  }
+  .photo::before { content: ''; position: absolute; inset: 0; }
+  .photo--lamellen::before {
+    background: repeating-linear-gradient(
+      color-mix(in srgb, var(--color-secondary) 78%, white) 0 2px,
+      color-mix(in srgb, var(--color-secondary) 90%, white) 2px 16px,
+      color-mix(in srgb, var(--color-secondary) 70%, black) 20px 22px);
+  }
+  .photo--doek { background-color: var(--color-accent); }
+  .photo--doek::before {
+    background:
+      linear-gradient(var(--color-primary), var(--color-primary)) bottom 22% left 0 / 100% 0.7rem no-repeat,
+      linear-gradient(transparent 78%, var(--color-sky-light) 78%),
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.16) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(rgb(0 0 0 / 0.06) 0 1px, transparent 1px 4px);
+  }
+  .photo--gaas { background-color: var(--color-sky); }
+  .photo--gaas::before {
+    background:
+      repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 38%, transparent) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(color-mix(in srgb, var(--color-primary) 38%, transparent) 0 1px, transparent 1px 7px);
+  }
+  .photo--licht::before {
+    background: linear-gradient(115deg, transparent 32%, color-mix(in srgb, var(--color-accent) 85%, transparent) 32% 45%, transparent 45% 49%, color-mix(in srgb, var(--color-accent) 85%, transparent) 49% 62%, transparent 62%);
+  }
+  .photo span {
+    position: relative; margin: var(--space-s); padding: 0.45em 0.8em;
+    background: var(--color-bg); color: var(--color-text);
+    font-size: var(--text-s); line-height: 1.35;
+  }
+</style>
