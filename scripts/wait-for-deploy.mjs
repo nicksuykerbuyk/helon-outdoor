@@ -10,7 +10,8 @@ import { execSync } from 'node:child_process';
 
 const config = await readFile(new URL('../src/site.config.ts', import.meta.url), 'utf8');
 const pick = (key) => new RegExp(`\\b${key}:\\s*['"]([^'"]*)['"]`).exec(config)?.[1] ?? '';
-const live = !/\blive:\s*false\b/.test(config);
+// Is url nog het workers.dev-adres, dan is de site nog niet live (noindex is dan gewoon de bedoeling)
+const live = pick('url') !== pick('previewUrl') && (!/\blive:\s*false\b/.test(config));
 const url = (process.env.KLIKRONDE_URL || (live ? pick('url') : pick('previewUrl'))).replace(/\/$/, '');
 const sha = process.env.EXPECTED_SHA;
 
